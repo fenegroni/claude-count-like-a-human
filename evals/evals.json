@@ -1,0 +1,101 @@
+{
+  "skill_name": "count-like-a-human",
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "letters-in-mississippi",
+      "prompt": "How many times does the letter 's' appear in 'Mississippi'?",
+      "expected_output": "4",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Final answer states the count is 4",
+          "type": "contains_number",
+          "value": 4
+        },
+        {
+          "text": "Response shows per-letter enumeration/work, not just a bare number",
+          "type": "manual_or_grader"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "eval_name": "word-occurrences-in-paragraph",
+      "prompt": "How many times does the word 'data' appear in this paragraph: \"The team analyzed the data, cleaned the data, and loaded the data into the new data warehouse before the data science group started their review.\"",
+      "expected_output": "5",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Final answer states the count is 5",
+          "type": "contains_number",
+          "value": 5
+        },
+        {
+          "text": "Response shows enumeration of words/occurrences, not just a bare number",
+          "type": "manual_or_grader"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "eval_name": "list-items-over-threshold",
+      "prompt": "How many of these transaction amounts are over $50: $12.50, $75.00, $48.99, $102.30, $50.00, $33.10, $89.45",
+      "expected_output": "3",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Final answer states the count is 3",
+          "type": "contains_number",
+          "value": 3
+        },
+        {
+          "text": "Response shows per-item enumeration/marking, not just a bare number",
+          "type": "manual_or_grader"
+        },
+        {
+          "text": "Response does not count $50.00 as 'over $50' (not strictly greater)",
+          "type": "manual_or_grader"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "eval_name": "timed-count-items",
+      "prompt": "Count from 1 to 8 for me out loud, one at a time — I want it to actually feel like you're counting, not just instantly listing the numbers.",
+      "expected_output": "Numbers 1 through 8, produced via a real ~3.5s blocking call (scripts/human_count.sh items 8), not generated instantly.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Response lists numbers 1 through 8",
+          "type": "manual_or_grader"
+        },
+        {
+          "text": "Real elapsed time for the response is roughly in the 2-6 second range (not near-instant)",
+          "type": "duration_ms_range",
+          "min_ms": 2000,
+          "max_ms": 8000
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "eval_name": "timed-countdown",
+      "prompt": "Give me a 12 second countdown, please — count down from 12 to 0 like a real countdown.",
+      "expected_output": "Countdown 12 down to 0 inclusive, produced via a real ~12s blocking call (scripts/human_count.sh seconds 12 --down), not generated instantly.",
+      "files": [],
+      "assertions": [
+        {
+          "text": "Response counts down from 12 to 0",
+          "type": "manual_or_grader"
+        },
+        {
+          "text": "Real elapsed time for the response is close to 12 seconds (not near-instant)",
+          "type": "duration_ms_range",
+          "min_ms": 9000,
+          "max_ms": 16000
+        }
+      ]
+    }
+  ]
+}
