@@ -1,5 +1,6 @@
 ---
 name: count-like-a-human
+license: MIT
 description: Use this skill whenever a task requires an exact count of something in text or a list — letters/characters in a word, occurrences of a word or substring, items in a list, lines matching a pattern, or any "how many X are in Y" question. Trigger this even for requests that look trivial (e.g. "how many r's are in strawberry", "how many times does 'the' appear", "how many bullet points are in this doc") — language models process text as tokens rather than individual characters, so a quick mental answer to a counting question is frequently wrong. Also use this skill whenever counting needs to happen at real, human speed rather than instantly — a countdown ("count down one minute", "count down from 60"), counting something out loud, or any request where the pacing itself matters — since it bundles a script that actually blocks for real elapsed time instead of just describing a pause in text. Always use this skill instead of estimating from a token-level read of the text, or faking the passage of time in prose.
 ---
 

@@ -33,3 +33,7 @@ Runs `scripts/human_count.sh seconds 12 --down`, which genuinely takes ~12 secon
 ## How it works
 
 See [`SKILL.md`](SKILL.md) for the full instructions Claude follows.
+
+## License
+
+[MIT](LICENSE)
